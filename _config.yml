@@ -1,0 +1,6 @@
+# GitHub Pages: www.disfinder.com/ua-xmas-star/ — each folder's README.md is its page, the print files are served as
+# they are. Written by .github/scripts/publish.py in disfinder/ua-xmas-star-3d (public/_config.yml): change it there.
+title: Ukrainian Christmas stars
+description: 3D-printable Ukrainian carolling stars — the zvizda
+theme: jekyll-theme-cayman
+show_downloads: false
