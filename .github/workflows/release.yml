@@ -23,6 +23,7 @@ jobs:
           name="${TAG%/v*}"
           version="${TAG##*/v}"
           test -d "$name" || { echo "no folder $name at $TAG"; exit 1; }
+          git fetch --quiet --force origin "+refs/tags/$TAG:refs/tags/$TAG"    # checkout leaves the tag without its message
           zip -qr "$name-$version.zip" "$name"
           gh release view "$TAG" >/dev/null 2>&1 && { echo "$TAG has its release already"; exit 0; }
           gh release create "$TAG" "$name-$version.zip" --title "$name $version" --notes-from-tag --verify-tag
