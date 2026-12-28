@@ -1,0 +1,28 @@
+# A tag NNN-name/vX.Y.Z is pushed with each newly published star: this makes its GitHub release, with the star's
+# folder as one zip and the tag's message as the notes. Its source is public/.github/workflows/release.yml in
+# disfinder/ua-xmas-star-3d: change it there, then push it here by hand — GitHub lets no deploy key change a workflow.
+name: Release
+
+on:
+  push:
+    tags: ['*/v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Zip the star and make the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          name="${TAG%/v*}"
+          version="${TAG##*/v}"
+          test -d "$name" || { echo "no folder $name at $TAG"; exit 1; }
+          zip -qr "$name-$version.zip" "$name"
+          gh release view "$TAG" >/dev/null 2>&1 && { echo "$TAG has its release already"; exit 0; }
+          gh release create "$TAG" "$name-$version.zip" --title "$name $version" --notes-from-tag --verify-tag
